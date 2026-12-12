@@ -180,10 +180,10 @@ def fabricar_produto():
             "UPDATE insumos SET quantidade = quantidade - ? WHERE id = ?",
             (por_unidade * quantidade, insumo_id),
         )
-        cursor.execute(
+    cursor.execute(
         "UPDATE produtos SET quantidade = quantidade + ? WHERE id = ?",
         (quantidade, produto_id),
-    )
+        )
     conn.commit()
     print(f"{quantidade} unidade(s) de {nome} fabricada(s)! Estoque atualizado.")
 
